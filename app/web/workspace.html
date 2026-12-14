@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>ReelDirector · 营销短视频叙事引擎</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="xyq-shell">
+      <div class="xyq-workspace">
+        <nav class="main-navigation-rail" aria-label="主导航">
+          <button class="rail-button rail-brand" id="brand-home" type="button" aria-label="ReelDirector 工作台">
+            <span class="rail-brand-letter">R</span><i></i>
+          </button>
+          <div class="rail-primary">
+            <button class="rail-button rail-new-chat active" id="new-project-btn" type="button" aria-label="新建" aria-current="page">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 24h38M24 5v38"/></svg><span class="rail-label">新建</span>
+            </button>
+            <button class="rail-button" data-view="plan" type="button" aria-label="画布">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="m14.1 25.414-4.95 4.95a6 6 0 0 0 8.486 8.485l8.485-8.485a6 6 0 0 0 0-8.485m7.779.707 4.95-4.95a6 6 0 1 0-8.486-8.485l-8.485 8.485a6 6 0 0 0 0 8.485"/></svg><span class="rail-label">画布</span>
+            </button>
+            <button class="rail-button" data-view="assets" data-rail-view="assets" type="button" aria-label="资产">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M6 13h18l-2.527-3.557a1.077 1.077 0 0 0-.88-.443H7.06C6.474 9 6 9.448 6 10v3Zm0 0h33.882c1.17 0 2.118.895 2.118 2v21c0 1.105-.948 3-2.118 3H8.118C6.948 39 6 38.105 6 37V13Z"/></svg><span class="rail-label">资产</span>
+            </button>
+          </div>
+          <div class="rail-footer">
+            <button class="rail-credits" type="button" aria-label="本地工作区状态" title="本地工作区"><span class="rail-credit-symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 2 2.4 6.6L19 11l-6.6 2.4L10 20l-2.4-6.6L1 11l6.6-2.4L10 2Zm10 12 1.1 3L24 18l-2.9 1.1L20 22l-1.1-2.9L16 18l2.9-1L20 14Z" fill="currentColor"/></svg></span><span class="rail-credit-amount">LOCAL</span><span id="provider-mini" class="visually-hidden">等待项目</span></button>
+            <div class="rail-workbench-profile"><button class="rail-button rail-profile" type="button" aria-label="用户中心"><span class="account-avatar">RD</span></button></div>
+          </div>
+        </nav>
+
+        <aside id="generate-history-sidebar" class="xyq-sidebar" aria-label="项目历史">
+          <div class="project-history-directory">
+            <div class="history-drawer-heading">
+              <button class="history-all" id="all-projects-btn" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M7 7h13v13H7zM28 7h13v13H28zM7 28h13v13H7zM28 28h13v13H28z"/></svg>全部任务</button>
+              <button class="sidebar-collapse" id="sidebar-collapse" type="button" aria-label="隐藏任务栏" title="隐藏任务栏"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M42 11H6M42 24H22M42 37H6M13.66 26.912l-4.82-3.118 4.82-3.118v6.236Z"/></svg></button>
+            </div>
+            <div class="project-history-search">
+              <div class="project-search-wrap"><input id="project-search" type="search" placeholder="搜索账户/项目/任务" autocomplete="off"></div>
+              <button class="project-create" id="project-search-btn" type="button" aria-label="搜索任务" title="搜索任务"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M33.072 33.071c6.248-6.248 6.248-16.379 0-22.627-6.249-6.249-16.38-6.249-22.628 0-6.248 6.248-6.248 16.379 0 22.627 6.248 6.248 16.38 6.248 22.628 0Zm0 0 8.485 8.485"/></svg></button>
+              <button class="project-create" type="button" aria-label="筛选任务类型" title="任务类型：全部类型"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M30 42V22.549a1 1 0 0 1 .463-.844l10.074-6.41A1 1 0 0 0 41 14.45V8a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v6.451a1 1 0 0 0 .463.844l10.074 6.41a1 1 0 0 1 .463.844V37"/></svg></button>
+              <button class="project-create" id="new-project-mini" type="button" aria-label="新建项目" title="新建项目"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 24h38M24 5v38"/></svg></button>
+            </div>
+            <div class="project-directory-scroll">
+              <section class="company-group">
+                <button class="company-heading" type="button" aria-expanded="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M7 17 24 7l17 10v24H7V17Z"/><path d="M20 28h8v13h-8V28Z"/></svg><span class="history-heading-name">ReelDirector 工作区</span><svg class="history-heading-chevron" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M39.6 17.443 24.043 33 8.487 17.443"/></svg></button>
+                <div class="company-children"><section class="person-group"><div class="person-heading"><span class="history-group-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M7 37c0-4.97 4.03-8 9-8h16c4.97 0 9 3.03 9 8v3a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-3Z"/><circle cx="24" cy="15" r="8"/></svg></span><span class="history-heading-name">我的创作</span></div><section class="project-group"><div class="project-row" role="button" tabindex="0" aria-expanded="true"><svg class="project-chevron" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M39.6 17.443 24.043 33 8.487 17.443"/></svg><svg class="project-folder" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M6 13h18l-2.527-3.557a1.077 1.077 0 0 0-.88-.443H7.06C6.474 9 6 9.448 6 10v3Zm0 0h33.882c1.17 0 2.118.895 2.118 2v21c0 1.105-.948 3-2.118 3H8.118C6.948 39 6 38.105 6 37V13Z"/></svg><span class="project-copy"><b>营销短视频</b></span><button class="project-more project-new-chat" id="new-project-mini-folder" type="button" aria-label="新建创作" title="新建创作"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M5 24h38M24 5v38"/></svg></button></div><div id="project-list" class="project-tasks"></div></section></section></div>
+              </section>
+            </div>
+          </div>
+          <div class="sidebar-resize-handle" role="separator" aria-orientation="vertical" aria-label="调整历史侧栏宽度"></div>
+        </aside>
+        <button class="sidebar-expand" id="sidebar-expand" type="button" aria-label="展开任务栏">›</button>
+
+        <div class="workbench-main">
+          <header class="xyq-topline">
+            <div><span id="top-project-name" class="visually-hidden">新项目</span></div>
+            <div class="top-actions">
+              <button class="top-credit-capsule" type="button" aria-label="当前可用积分"><div class="credits-pill"><span class="credits-spark">✦</span><b id="home-provider-state">LOCAL</b><i></i><span>创作空间</span></div></button>
+              <button class="generate-membership-button" type="button"><span>多模态条件引擎</span></button>
+              <button class="generate-credit-store-button" type="button" data-unavailable="Provider 管理"><span>Provider</span></button>
+            </div>
+          </header>
+
+          <main class="content-area">
+            <section id="empty-state" class="empty-state landing">
+              <h1>Hi，准备创作哪一支<br>营销短视频？</h1>
+              <div class="landing-composer-anchor">
+                <div class="generation-mode-tabs" role="tablist" aria-label="创作模式">
+                  <button class="active" data-home-mode="video" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M10 13h28v25H10zM15 8v10M33 8v10M10 21h28m-18 5 8 5-8 5v-10Z"/></svg>生成视频</button>
+                  <button data-home-mode="story" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M9 8h30v32H9zM16 16h16M16 24h16M16 32h10"/></svg>叙事规划</button>
+                  <button data-home-mode="reference" type="button"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M17 42h14m6-24c0 2.823-.9 5.437-2.43 7.568-1.539 2.147-3.185 4.32-3.77 6.897l-.623 2.756A1 1 0 0 1 29.2 36H18.8a1 1 0 0 1-.976-.779l-.624-2.756c-.584-2.576-2.23-4.75-3.77-6.897A12.94 12.94 0 0 1 11 18c0-7.18 5.82-13 13-13s13 5.82 13 13Z"/></svg>参考素材</button>
+                </div>
+                <div class="composer-project-row">
+                  <button class="composer-project-trigger" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 7.5h6l2-2h9v13h-17v-11Z"/><path d="M3.5 9.5h17"/></svg><span>我的创作</span><svg class="project-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m7 9 5 5 5-5"/></svg></button>
+                  <button class="composer-config-trigger" type="button"><span>项目条件</span></button><button class="composer-config-trigger" type="button"><span>创意简报</span></button>
+                </div>
+                <div class="xyq-composer landing-composer">
+                  <textarea id="home-idea" class="xyq-editor" placeholder="描述产品、目标受众、核心卖点和视频时长，可用 @ 指定素材。"></textarea>
+                  <div class="xyq-toolbar"><div class="toolbar-left"><button class="circle-tool" id="composer-add" type="button" aria-label="引用素材">＋</button><button class="mode-pill model-mode-pill" type="button"><b>多模态条件</b><span class="down">⌄</span></button><button class="mode-pill" type="button"><span>9:16 · 竖版</span><span class="down">⌄</span></button><button class="mode-pill" type="button"><span>20 秒</span><span class="down">⌄</span></button><button class="mode-pill" type="button"><span>一致性增强</span><span class="down">⌄</span></button></div><div class="toolbar-right"><span class="composer-estimated-credits">预计 0</span><button id="hero-create-btn" class="send-tool" type="button" aria-label="开始创作">↑</button></div></div>
+                </div>
+              </div>
+              <section class="landing-scene-section"><div class="landing-scene-tabs"><div class="landing-scene-tabs-scroller"><button class="active" type="button">新品发布</button><button type="button">效果转化</button><button type="button">场景叙事</button><button type="button">产品展示</button></div></div><div class="preset-stack"><button class="preset-card" data-preset="product" type="button"><span class="preset-art product"></span><span class="preset-copy"><b>新品发布</b><small>用视觉钩子和场景植入建立品牌记忆</small></span><span class="preset-arrow">↗</span></button><button class="preset-card" data-preset="conversion" type="button"><span class="preset-art conversion"></span><span class="preset-copy"><b>效果转化</b><small>围绕痛点、卖点证明和行动引导组织叙事</small></span><span class="preset-arrow">↗</span></button><button class="preset-card" data-preset="story" type="button"><span class="preset-art story"></span><span class="preset-copy"><b>场景叙事</b><small>以人物、情境和产品价值形成连续故事</small></span><span class="preset-arrow">↗</span></button></div></section>
+            </section>
+
+        <section id="workspace" class="workspace hidden">
+          <div class="project-heading">
+            <div>
+              <div class="eyebrow compact"><span>✦</span> REEL PROJECT</div>
+              <h1 id="project-title">项目</h1>
+              <p id="project-summary">项目条件与叙事规划</p>
+            </div>
+            <div class="project-status-card">
+              <span class="status-pill" id="project-status">DRAFT</span>
+              <small id="project-updated">刚刚</small>
+            </div>
+          </div>
+
+          <section id="view-home" class="view-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Project overview</span>
+                <h2>项目创作总览</h2>
+              </div>
+              <button class="secondary-button" id="edit-brief-btn" type="button">编辑项目简报</button>
+            </div>
+            <div class="overview-metrics">
+              <article class="overview-metric"><span>简报条件</span><b id="home-brief-score">--</b><small>业务信息完整度</small></article>
+              <article class="overview-metric"><span>参考素材</span><b id="home-assets-count">0</b><small>图片与视频参考</small></article>
+              <article class="overview-metric"><span>叙事镜头</span><b id="home-shots-count">0</b><small>结构化分镜</small></article>
+              <article class="overview-metric"><span>一致性得分</span><b id="home-eval-score">--</b><small>生成前检查</small></article>
+            </div>
+            <div class="overview-grid">
+              <article class="overview-card brief-overview">
+                <div class="card-title-row"><b>项目简报</b><span class="status-pill subtle">CONDITIONS</span></div>
+                <div class="overview-rows">
+                  <div><span>产品</span><b id="home-product">--</b></div>
+                  <div><span>营销目标</span><b id="home-goal">--</b></div>
+                  <div><span>目标受众</span><b id="home-audience">--</b></div>
+                  <div><span>核心卖点</span><b id="home-selling-point">--</b></div>
+                </div>
+              </article>
+              <article class="overview-card next-overview">
+                <div class="card-title-row"><b>下一步</b><span class="status-pill neutral" id="home-ready-pill">准备中</span></div>
+                <button class="overview-action" id="home-to-assets" type="button"><span>01</span><div><b>补充灵感与参考</b><small>上传产品图或参考视频</small></div><i>›</i></button>
+                <button class="overview-action" id="home-to-plan" type="button"><span>02</span><div><b>进入叙事工作台</b><small>生成开场钩子和镜头规划</small></div><i>›</i></button>
+                <button class="overview-action" id="home-to-review" type="button"><span>03</span><div><b>检查并申请生成</b><small>运行一致性检查后提交任务</small></div><i>›</i></button>
+              </article>
+            </div>
+          </section>
+
+          <section id="view-brief" class="view-panel">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Condition source</span>
+                <h2>定义这支视频要完成什么</h2>
+              </div>
+              <button class="secondary-button" id="save-brief" type="button">保存条件</button>
+            </div>
+            <form id="brief-form" class="brief-form">
+              <label class="field span-2"><span>项目名称</span><input name="title" required maxlength="120" placeholder="例如：夏日香氛新品短片"></label>
+              <label class="field"><span>产品名称</span><input name="product_name" required maxlength="120" placeholder="要推广的产品"></label>
+              <label class="field"><span>营销目标</span><input name="marketing_goal" required maxlength="300" placeholder="新品发布、效果转化、场景种草"></label>
+              <label class="field span-2"><span>目标受众</span><input name="audience" required maxlength="200" placeholder="例如：22—35 岁城市女性"></label>
+              <label class="field span-2"><span>核心卖点</span><textarea name="primary_selling_point" required maxlength="500" rows="3" placeholder="只填写可验证、希望视频重点表达的信息"></textarea></label>
+              <label class="field"><span>品牌语气</span><input name="tone" maxlength="120" placeholder="清新、克制、专业、年轻"></label>
+              <label class="field"><span>行动引导</span><input name="call_to_action" required maxlength="200" placeholder="点击了解更多、进入直播间"></label>
+              <label class="field"><span>目标时长</span><select name="duration_seconds"><option value="10">10 秒</option><option value="15">15 秒</option><option value="20" selected>20 秒</option><option value="30">30 秒</option><option value="45">45 秒</option><option value="60">60 秒</option></select></label>
+              <label class="field"><span>画幅</span><select name="aspect_ratio"><option value="9:16" selected>9:16 竖版</option><option value="16:9">16:9 横版</option><option value="1:1">1:1 方形</option><option value="4:3">4:3</option><option value="3:4">3:4</option></select></label>
+              <label class="field span-2"><span>视觉风格</span><input name="visual_style" maxlength="300" placeholder="例如：真实自然光、高级商业产品摄影"></label>
+              <label class="field"><span>必须出现</span><textarea name="required_elements" maxlength="1000" rows="3" placeholder="商品瓶身、使用步骤、品牌 Logo"></textarea></label>
+              <label class="field"><span>禁止出现</span><textarea name="negative_constraints" maxlength="1000" rows="3" placeholder="未经验证的功效承诺、竞品名称"></textarea></label>
+            </form>
+          </section>
+
+          <section id="view-assets" class="view-panel hidden">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Reference layer</span>
+                <h2>把产品与视觉条件带进叙事</h2>
+              </div>
+              <span class="status-pill subtle" id="asset-count-pill">0 ASSETS</span>
+            </div>
+            <div class="asset-grid">
+              <div>
+                <button class="drop-zone" id="drop-zone" type="button">
+                  <span class="upload-orb">＋</span>
+                  <b>上传产品图或参考视频</b>
+                  <small>PNG、JPG、WEBP、MP4、MOV 等 · 单文件上限 50MB</small>
+                </button>
+                <input id="asset-input" type="file" accept="image/*,video/*" hidden>
+                <div id="asset-list" class="asset-list"></div>
+              </div>
+              <aside class="condition-summary">
+                <span class="panel-kicker">Active conditions</span>
+                <h3>当前素材规则</h3>
+                <div class="condition-row"><span>用途</span><b>产品外观 / 场景 / 风格</b></div>
+                <div class="condition-row"><span>主体一致性</span><b>商品与人物保持稳定</b></div>
+                <div class="condition-row"><span>未知信息</span><b>不得由模型擅自补全</b></div>
+                <div class="note-box">素材只提供可确认的视觉条件。未上传素材时，系统仅使用文字条件生成叙事。</div>
+              </aside>
+            </div>
+          </section>
+
+          <section id="view-plan" class="view-panel hidden">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Narrative engine</span>
+                <h2>叙事结构与镜头规划</h2>
+              </div>
+              <div class="button-row">
+                <button class="secondary-button" id="regenerate-plan" type="button">重新生成</button>
+                <button class="primary-button" id="save-plan" type="button">保存分镜</button>
+              </div>
+            </div>
+            <div id="plan-empty" class="inline-empty">
+              <div class="inline-empty-icon">03</div>
+              <div><b>还没有叙事方案</b><p>将创意简报转换为开场钩子、叙事弧线和结构化分镜。</p></div>
+              <button class="primary-button" id="create-plan" type="button">生成叙事方案</button>
+            </div>
+            <div id="plan-content" class="hidden">
+              <div class="plan-hero">
+                <div>
+                  <span class="panel-kicker">Creative direction</span>
+                  <input id="plan-title-input" class="title-input" maxlength="300" aria-label="方案标题">
+                  <textarea id="plan-hook-input" class="hook-input" rows="2" maxlength="1000" aria-label="开场钩子"></textarea>
+                </div>
+                <div class="arc-card">
+                  <span>叙事弧线</span>
+                  <b id="plan-arc"></b>
+                </div>
+              </div>
+              <div id="shot-list" class="shot-list"></div>
+            </div>
+          </section>
+
+          <section id="view-review" class="view-panel hidden">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">Consistency gate</span>
+                <h2>生成前检查与任务请求</h2>
+              </div>
+              <button class="secondary-button" id="evaluate-plan" type="button">运行一致性检查</button>
+            </div>
+            <div class="review-grid">
+              <article class="score-card">
+                <span class="panel-kicker">Readiness score</span>
+                <div class="score-ring" id="score-ring"><b id="score-value">--</b><small>/ 100</small></div>
+                <p id="score-summary">生成叙事方案后可运行一致性检查。</p>
+              </article>
+              <article class="checks-card">
+                <div class="card-title-row"><b>条件检查</b><span id="verdict-pill" class="status-pill neutral">未检查</span></div>
+                <div id="checks-list" class="checks-list"></div>
+              </article>
+              <article class="generation-card">
+                <div class="card-title-row"><b>视频生成</b><span id="generation-status" class="status-pill neutral">Provider 未配置</span></div>
+                <p id="provider-message">配置 Seedance 或免费视频模型后可提交生成任务。</p>
+                <button class="primary-button wide" id="generate-video" type="button">创建生成任务 <span>↗</span></button>
+                <div class="task-meta" id="task-meta"></div>
+              </article>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <aside class="inspector legacy-inspector" aria-hidden="true">
+        <div class="inspector-head">
+          <div class="assistant-mark">RD</div>
+          <div><b>创作助手</b><small>条件驱动的导演协作</small></div>
+          <span class="live-dot"></span>
+        </div>
+        <div class="inspector-body">
+          <div class="assistant-chat" id="assistant-chat">
+            <div class="assistant-message">
+              <b>先锁定业务事实，再放大创意。</b>
+              <p>产品卖点、目标受众和禁止表达会贯穿到分镜与生成提示词中。</p>
+              <small>ReelDirector · 刚刚</small>
+            </div>
+          </div>
+          <div class="inspector-section">
+            <span class="panel-kicker">Project signal</span>
+            <div class="signal-metric"><span>条件完整度</span><b id="signal-conditions">--</b></div>
+            <div class="signal-bar"><i id="signal-conditions-bar"></i></div>
+            <div class="signal-metric"><span>分镜就绪度</span><b id="signal-plan">--</b></div>
+            <div class="signal-bar"><i id="signal-plan-bar"></i></div>
+            <div class="signal-metric"><span>评估得分</span><b id="signal-score">--</b></div>
+            <div class="signal-bar"><i id="signal-score-bar"></i></div>
+          </div>
+          <div class="inspector-section">
+            <span class="panel-kicker">Suggested next</span>
+            <button class="suggestion" id="inspector-next" type="button">完善创意简报 <span>↗</span></button>
+            <button class="suggestion" id="inspector-plan" type="button">生成叙事方案 <span>↗</span></button>
+            <button class="suggestion" id="inspector-review" type="button">运行一致性检查 <span>↗</span></button>
+          </div>
+        </div>
+        <div class="inspector-compose">
+          <input id="assistant-input" type="text" maxlength="500" placeholder="问问导演助手…">
+          <button id="assistant-send" type="button" aria-label="发送">↑</button>
+        </div>
+        <div class="inspector-foot">
+          <span class="pulse"></span>
+          <span>所有数据保存在本机工作区</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <div id="new-project-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="panel-kicker">New reel project</span>
+          <h2 id="modal-title">创建一个营销短视频项目</h2>
+        </div>
+        <button class="icon-button" id="close-modal" type="button">×</button>
+      </div>
+      <form id="new-project-form" class="modal-form">
+        <label class="field"><span>项目名称</span><input name="title" required maxlength="120" value="夏日香氛短片"></label>
+        <label class="field"><span>产品名称</span><input name="product_name" required maxlength="120" value="轻雾香氛"></label>
+        <label class="field span-2"><span>营销目标</span><input name="marketing_goal" required maxlength="300" value="新品发布与场景种草"></label>
+        <label class="field"><span>目标受众</span><input name="audience" required maxlength="200" value="22—35 岁城市女性"></label>
+        <label class="field"><span>品牌语气</span><input name="tone" maxlength="120" value="清新、克制、现代"></label>
+        <label class="field span-2"><span>核心卖点</span><textarea name="primary_selling_point" required maxlength="500" rows="3">轻盈不甜腻，适合通勤与夏日使用</textarea></label>
+        <label class="field"><span>行动引导</span><input name="call_to_action" required maxlength="200" value="点击了解更多香调信息"></label>
+        <label class="field"><span>时长</span><select name="duration_seconds"><option>10</option><option>15</option><option selected>20</option><option>30</option><option>45</option><option>60</option></select></label>
+        <label class="field"><span>画幅</span><select name="aspect_ratio"><option selected>9:16</option><option>16:9</option><option>1:1</option><option>4:3</option><option>3:4</option></select></label>
+        <label class="field"><span>视觉风格</span><input name="visual_style" maxlength="300" value="自然光、通透、真实商业质感"></label>
+        <label class="field"><span>必须出现</span><textarea name="required_elements" maxlength="1000" rows="2">产品瓶身、夏日自然光</textarea></label>
+        <label class="field span-2"><span>禁止出现</span><textarea name="negative_constraints" maxlength="1000" rows="2">不出现未经验证的功效承诺</textarea></label>
+      </form>
+      <div class="modal-actions">
+        <button class="secondary-button" id="cancel-modal" type="button">取消</button>
+        <button class="primary-button" id="submit-project" type="button">创建并进入工作台</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

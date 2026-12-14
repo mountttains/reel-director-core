@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+data/
+run/
+*.log
+.DS_Store
+Thumbs.db
+app/web/zhiying-favicon.png
